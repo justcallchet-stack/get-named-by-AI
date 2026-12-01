@@ -170,14 +170,16 @@ footer{background:#070f1e;color:rgba(255,255,255,0.4);text-align:center;padding:
         <div class="cal">
           <strong>Week 1 &middot; Get Named by AI Live Playbook Demo</strong>
           <span id="w1txt"></span>
-          <a class="zb" id="w1join" target="_blank" style="display:none;">Join link &rarr;</a>
+          <p id="w1note" style="display:none;margin:0 0 10px;font-size:13px;color:#0D2545;"><b>Last step:</b> register on Zoom. Zoom will email you your personal join link and a calendar invite.</p>
+          <a class="zb" id="w1join" target="_blank" style="display:none;">Register on Zoom &rarr;</a>
           <a class="cb" id="w1out" target="_blank">&#128197; Outlook</a>
           <a class="cb" id="w1goo" target="_blank">&#128197; Google</a>
         </div>
         <div class="cal" id="w2box">
           <strong>Week 2 &middot; Be the Agent AI Recommends Workshop</strong>
           <span id="w2txt"></span>
-          <a class="zb" id="w2join" target="_blank" style="display:none;">Join link &rarr;</a>
+          <p id="w2note" style="display:none;margin:0 0 10px;font-size:13px;color:#0D2545;"><b>Last step:</b> register on Zoom. Zoom will email you your personal join link and a calendar invite.</p>
+          <a class="zb" id="w2join" target="_blank" style="display:none;">Register on Zoom &rarr;</a>
           <a class="cb" id="w2out" target="_blank">&#128197; Outlook</a>
           <a class="cb" id="w2goo" target="_blank">&#128197; Google</a>
         </div>
@@ -207,8 +209,8 @@ var W1 = {
   date: "2026-12-10",
   start: "13:00",
   end: "14:15",
-  location: "Live on Zoom (link sent by email)",
-  join: ""
+  location: "Live on Zoom",
+  join: "https://us02web.zoom.us/meeting/register/zJTQ8CssRGqWe1sq8GFfSg"
 };
 var W2 = {
   date: "2026-12-16",
@@ -235,7 +237,7 @@ function niceTime(t) {
   return h + ":" + p[1] + " " + ap;
 }
 function outlookLink(title, s) {
-  var body = "Location: " + s.location + (s.join ? "\nJoin: " + s.join : "");
+  var body = "Location: " + s.location + (s.join ? "\nRegister on Zoom to get your join link: " + s.join : "");
   return "https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent" +
     "&subject=" + encodeURIComponent(title) +
     "&startdt=" + encodeURIComponent(s.date + "T" + s.start + ":00") +
@@ -271,8 +273,8 @@ document.getElementById("w1out").href = outlookLink(T1, W1);
 document.getElementById("w1goo").href = googleLink(T1, W1);
 document.getElementById("w2out").href = outlookLink(T2, W2);
 document.getElementById("w2goo").href = googleLink(T2, W2);
-if (W1.join) { var j1 = document.getElementById("w1join"); j1.href = W1.join; j1.style.display = "inline-block"; }
-if (W2.join) { var j2 = document.getElementById("w2join"); j2.href = W2.join; j2.style.display = "inline-block"; }
+if (W1.join) { var j1 = document.getElementById("w1join"); j1.href = W1.join; j1.style.display = "inline-block"; document.getElementById("w1note").style.display = "block"; }
+if (W2.join) { var j2 = document.getElementById("w2join"); j2.href = W2.join; j2.style.display = "inline-block"; document.getElementById("w2note").style.display = "block"; }
 
 function go() {
   var fn = document.getElementById("fn").value.trim();
